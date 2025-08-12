@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap');
+
+:root {
+  --neon: #00ffea;
+  --dark-bg: #0f0f0f;
+  --card-bg: rgba(20, 20, 20, 0.85);
+  --accent: #ff4f81;
+}
+
+body {
+  background: var(--dark-bg);
+  font-family: 'Roboto', sans-serif;
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  background: rgba(15, 15, 15, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--neon);
+  position: relative;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon); }
+  to { text-shadow: 0 0 20px var(--neon), 0 0 40px var(--neon); }
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar-nav > li > a {
+  color: white !important;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar-nav > li > a:hover {
+  color: var(--accent) !important;
+}
+
+/* --- MAIN GRID --- */
+main {
+  padding: 2rem 1rem;
+}
+
+.mainContainer {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+/* --- CARD STYLING --- */
+.card {
+  background: var(--card-bg);
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 255, 234, 0.4);
+}
+
+/* --- IMAGE --- */
+.imageDiv {
+  overflow: hidden;
+}
+
+.card-img-top2 {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top2 {
+  transform: scale(1.08);
+}
+
+/* --- TEXT CONTENT --- */
+.titleDiv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem 0;
+}
+
+.movie-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.card-body {
+  padding: 0.8rem 1rem 1.2rem;
+  color: #ddd;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* --- RATING --- */
+.rating {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 560px) {
+  .mainContainer {
+    grid-template-columns: 1fr;
+  }
+}
